@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW i8 Showcase - The Future of Driving</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Sketchfab 3D Embed for BMW i8 background -->
+    <style>
+        .sketchfab-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1; /* Move to the back */
+            pointer-events: none;
+        }
+        .sketchfab-bg iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .hero-section, .hero-overlay, .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+    <div class="sketchfab-bg">
+        <iframe title="BMW i8 3D Model" src="https://sketchfab.com/models/b7108d20560c43e2b0a2d1473b311cfb/embed?autostart=1&transparent=1" allow="autoplay; fullscreen; vr" frameborder="0"></iframe>
+    </div>
+    <style>
+     
+        :root {
+            --bmw-blue: #007bff;
+            --bmw-dark-blue: #cfe1f4;
+            --bmw-light-grey: #1d456c;
+            --bmw-dark-grey: #343a40;
+            --bmw-text-color: #495057;
+            --bmw-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bmw-white);
+            color: var(--bmw-text-color);
+            line-height: 1.6;
+        }
+
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/e/e0/BMW_i8_--_03-21-2019.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bmw-white);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-content p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+
+        .btn {
+            background-color: var(--bmw-blue);
+            color: var(--bmw-white);
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--bmw-dark-blue);
+        }
+
+        .section {
+            padding: 80px 5%;
+            text-align: center;
+            background-color: var(--bmw-white);
+        }
+
+        .section:nth-child(even) {
+            background-color: var(--bmw-light-grey);
+        }
+
+        .section h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.8em;
+            margin-bottom: 40px;
+            color: var(--bmw-dark-grey);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--bmw-blue);
+            border-radius: 2px;
+        }
+
+        .section p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 1.1em;
+        }
+
+        /* Video Section */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Features Section (Demo Simulation) */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background-color: var(--bmw-white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-card h3 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--bmw-dark-blue);
+            font-size: 1.8em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            font-size: 1em;
+            color: var(--bmw-text-color);
+            margin-bottom: 0;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--bmw-dark-grey);
+            color: var(--bmw-white);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9em;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
+        .footer a {
+            color: var(--bmw-blue);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3em;
+            }
+
+            .hero-content p {
+                font-size: 1.2em;
+            }
+
+            .section {
+                padding: 60px 3%;
+            }
+
+            .section h2 {
+                font-size: 2.2em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-content p {
+                font-size: 1em;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+
+            .section h2 {
+                font-size: 1.8em;
+            }
+
+            .features-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>BMW i8: The Future of Driving</h1>
+            <p>Experience the revolutionary plug-in hybrid sports car.</p>
+            <a href="#features" class="btn">Discover Features</a>
+            <a href="#video" class="btn" style="margin-left: 20px;">Watch Video</a>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <h2>About the BMW i8</h2>
+        <p>The BMW i8 is more than just a car; it's a statement. With its breathtaking design, innovative plug-in hybrid technology, and exhilarating performance, the i8 redefines what a sports car can be. It combines an electric motor and a powerful 3-cylinder combustion engine to deliver dynamic driving with exceptional efficiency.</p>
+        <p>Launched as part of BMW's "i" sub-brand, the i8 was a pioneer in sustainable performance, showcasing BMW's vision for the future of mobility.</p>
+    </section>
+
+    <section id="video" class="section">
+        <h2>BMW i8 in Action</h2>
+        <p>Watch the BMW i8 showcase its stunning design and performance capabilities in this official video.</p>
+        <div class="video-container">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/7P4RbFh246Q?si=KkjHbbuUoNtXN9PW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+    <section id="features" class="section">
+        <h2>Key Features & Innovation</h2>
+        <p>The BMW i8 is packed with advanced technology and design elements that make every drive extraordinary. This section highlights some of its groundbreaking features, acting as a "demo" of its capabilities.</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Futuristic Design</h3>
+                <p>The iconic dihedral doors, aerodynamic lines, and flowing silhouette make the i8 instantly recognizable and a true head-turner. Crafted with lightweight carbon fiber reinforced plastic (CFRP) for ultimate performance and efficiency.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Plug-in Hybrid Power</h3>
+                <p>A sophisticated eDrive system combines a 1.5-liter 3-cylinder turbo engine with an electric motor, delivering a combined output of 374 hp. Experience instant torque and the flexibility of electric-only driving or combined power for maximum exhilaration.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Intelligent Energy Management</h3>
+                <p>The i8 dynamically switches between power sources to optimize performance and fuel economy. Its intelligent systems manage battery charge and utilize regenerative braking to extend electric range and efficiency.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Luxurious & Tech-Driven Interior</h3>
+                <p>Step inside to a driver-focused cockpit with premium materials, BMW's iDrive infotainment system, and advanced digital displays. Every detail is designed for comfort, connectivity, and an immersive driving experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+        <h2>Gallery</h2>
+        <p>A selection of captivating images showcasing the BMW i8 from various angles and in different environments.</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://www.carandbike.com/_next/image?url=https%3A%2F%2Fimages.carandbike.com%2Fcar-images%2Fgallery%2Fbmw%2Fi8%2Fexterior%2Fbmw-i8-front_3-4th_view.jpg%3Fv%3D2016-09-27&w=750&q=75" alt="BMW i8 Front View">
+            </div>
+            <div class="gallery-item">
+                <img src="https://www.carandbike.com/_next/image?url=https%3A%2F%2Fimages.carandbike.com%2Fcar-images%2Fgallery%2Fbmw%2Fi8%2Fexterior%2Fbmw-i8-rear_3-4th_view.jpg%3Fv%3D2016-09-27&w=750&q=75" alt="BMW i8 Side Profile">
+            </div>
+            <div class="gallery-item">
+                <img src="data:image/jpeg;base64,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" alt="BMW i8 Interior">
+            </div>
+            <div class="gallery-item">
+                <img src="https://www.carandbike.com/_next/image?url=https%3A%2F%2Fimages.carandbike.com%2Fcar-images%2Fgallery%2Fbmw%2Fi8%2Fexterior%2Fbmw-i8-rear_profile.jpg%3Fv%3D2016-09-27&w=750&q=75" alt="BMW i8 Rear View">
+            </div>
+        </div>
+    </section>
+    <section id="car-marketplace" class="section"></section>
+        <h2>Find & Buy Your Dream Car</h2>
+        <p>Search for BMW cars, view details, and simulate a purchase – all in one place!</p>
+        <div style="max-width:600px;margin:0 auto;">
+            <input type="text" id="carSearchInput" placeholder="Search BMW models (e.g., i8, X5, M3)" style="width:70%;padding:12px;font-size:1em;border-radius:5px;border:1px solid #ccc;">
+            <button id="carSearchBtn" class="btn" style="padding:12px 20px;margin-left:10px;">Search</button>
+        </div>
+        <div id="carResults" style="margin-top:40px;"></div>
+    </section>
+    
+    <footer class="footer">
+        <p>&copy; 2023 BMW i8 Showcase. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Contact Us</a></p>
+    </footer>
+    <script>
+    // Demo BMW car data
+    const cars = [
+        {
+            model: "i8",
+            name: "BMW i8",
+            price: "$147,500",
+            image: "https://images.carandbike.com/car-images/colors/bmw/i8/bmw-i8-crystal-white-pearl-metallic-with-bmw-i-frozen-blue-accent.png?v=2017-02-23",
+            description: "Plug-in hybrid sports car with futuristic design and advanced technology."
+        },
+        {
+            model: "X5",
+            name: "BMW X5",
+            price: "$61,600",
+            image: "https://images.carandbike.com/car-images/colors/bmw/x5/bmw-x5-mineral-white-metallic.png?v=2019-07-03",
+            description: "Luxury midsize SUV with powerful performance and spacious interior."
+        },
+        {
+            model: "M3",
+            name: "BMW M3",
+            price: "$74,300",
+            image: "https://images.carandbike.com/car-images/colors/bmw/m3/bmw-m3-alpine-white.png?v=2021-03-10",
+            description: "High-performance sports sedan with iconic M engineering."
+        },
+        {
+            model: "X7",
+            name: "BMW X7",
+            price: "$77,850",
+            image: "https://images.carandbike.com/car-images/colors/bmw/x7/bmw-x7-mineral-white-metallic.png?v=2019-07-03",
+            description: "Flagship luxury SUV with three rows and advanced features."
+        }
+    ];
+
+    // Render car results
+    function renderCars(filteredCars) {
+        const results = document.getElementById('carResults');
+        if (!filteredCars.length) {
+            results.innerHTML = "<p style='color:#888;'>No BMW models found. Try another search.</p>";
+            return;
+        }
+        results.innerHTML = filteredCars.map(car => `
+            <div style="display:flex;align-items:center;gap:30px;background:#f4f8fb;border-radius:10px;padding:24px;margin-bottom:30px;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
+                <img src="${car.image}" alt="${car.name}" style="width:140px;height:80px;object-fit:contain;background:#fff;border-radius:8px;">
+                <div style="flex:1;text-align:left;">
+                    <h3 style="margin:0 0 8px 0;font-family:'Oswald',sans-serif;font-size:1.5em;color:#0056b3;">${car.name}</h3>
+                    <p style="margin:0 0 8px 0;">${car.description}</p>
+                    <strong style="color:#007bff;font-size:1.2em;">${car.price}</strong>
+                </div>
+                <button class="btn" onclick="simulatePurchase('${car.model}')">Simulate Purchase</button>
+            </div>
+        `).join('');
+    }
+
+    // Simulate purchase
+    function simulatePurchase(model) {
+        const car = cars.find(c => c.model === model);
+        if (car) {
+            alert(`Congratulations! You have (virtually) purchased the ${car.name} for ${car.price}. Enjoy your dream car!`);
+        }
+    }
+
+    // Search handler
+    document.getElementById('carSearchBtn').addEventListener('click', function() {
+        const query = document.getElementById('carSearchInput').value.trim().toLowerCase();
+        const filtered = cars.filter(car =>
+            car.model.toLowerCase().includes(query) ||
+            car.name.toLowerCase().includes(query)
+        );
+        renderCars(filtered);
+    });
+
+    // Enter key triggers search
+    document.getElementById('carSearchInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            document.getElementById('carSearchBtn').click();
+        }
+    });
+
+    // Show all cars on initial load
+    renderCars(cars);
+    </script>
+</body>
+</html>
